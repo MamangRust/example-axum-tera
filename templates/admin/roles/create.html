@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Define Role - AuthCore{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 4rem auto; padding: 2.5rem; border-left: none; border-top: 4px solid var(--accent);">
+    <div style="display: flex; align-items: center; gap: 1.25rem; margin-bottom: 2rem;">
+        <div style="width: 50px; height: 50px; background: rgba(187, 154, 247, 0.1); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--accent); border: 1px solid rgba(187, 154, 247, 0.2);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </div>
+        <div>
+            <h1 style="font-size: 1.5rem; margin: 0;">Define Role</h1>
+            <p style="color: var(--fg-muted); font-size: 0.875rem;">Create a new access tier</p>
+        </div>
+    </div>
+
+    <form method="POST" action="/admin/roles/create" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        
+        <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="name">Role Name</label>
+            <input type="text" id="name" name="name" required placeholder="e.g. editor, moderator">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label class="form-label" for="description">Description (Optional)</label>
+            <input type="text" id="description" name="description" placeholder="Brief explanation of this role">
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+            <button type="submit" class="btn btn-primary" style="flex: 1; background: var(--accent); color: var(--bg-dark);">
+                Create Role
+            </button>
+            <a href="/admin/roles" class="btn btn-outline" style="flex: 1; justify-content: center;">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

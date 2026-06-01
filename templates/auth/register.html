@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Identity Registration - AuthCore{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 4rem auto;">
+    <div style="text-align: center; margin-bottom: 2.5rem;">
+        <div style="width: 64px; height: 64px; background: rgba(187, 154, 247, 0.1); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: var(--accent); border: 1px solid rgba(187, 154, 247, 0.2);">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+        </div>
+        <h1 style="font-size: 2.25rem; margin-bottom: 0.5rem;">Identity Registry</h1>
+        <p style="color: var(--fg-muted); font-size: 0.9375rem;">Request new infrastructure access credentials.</p>
+    </div>
+
+    <div class="card" style="padding: 2.5rem; border-left: none; border-bottom: 4px solid var(--border);">
+        <form method="POST" action="/register">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            
+            <div class="form-group">
+                <label class="form-label" for="username">Preferred Identifier</label>
+                <div style="position: relative;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position: absolute; left: 1.125rem; top: 50%; transform: translateY(-50%); color: var(--fg-muted);"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <input type="text" id="username" name="username" placeholder="Choose a username" style="padding-left: 3rem;" required autofocus>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="email">Network Address</label>
+                <div style="position: relative;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position: absolute; left: 1.125rem; top: 50%; transform: translateY(-50%); color: var(--fg-muted);"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <input type="email" id="email" name="email" placeholder="identity@domain.com" style="padding-left: 3rem;" required>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 2.5rem;">
+                <label class="form-label" for="password">Security Key</label>
+                <div style="position: relative;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position: absolute; left: 1.125rem; top: 50%; transform: translateY(-50%); color: var(--fg-muted);"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <input type="password" id="password" name="password" placeholder="Generate strong password" style="padding-left: 3rem;" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1rem; background: var(--accent); color: var(--bg-dark);">
+                Provision Identity
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            </button>
+        </form>
+    </div>
+
+    <div style="text-align: center; margin-top: 2rem; color: var(--fg-muted); font-size: 0.875rem;">
+        Already registered? <a href="/login" style="color: var(--accent); text-decoration: none; font-weight: 700;">Establish Session</a>
+    </div>
+</div>
+{% endblock %}

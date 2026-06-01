@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Identity - AuthCore{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 4rem auto; padding: 2.5rem; border-left: none; border-top: 4px solid var(--accent);">
+    <div style="display: flex; align-items: center; gap: 1.25rem; margin-bottom: 2rem;">
+        <div style="width: 50px; height: 50px; background: rgba(187, 154, 247, 0.1); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--accent); border: 1px solid rgba(187, 154, 247, 0.2);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4L18.5 2.5z"></path></svg>
+        </div>
+        <div>
+            <h1 style="font-size: 1.5rem; margin: 0;">Modify Identity</h1>
+            <p style="color: var(--fg-muted); font-size: 0.875rem;">Modify access data for {{ edit_user.username }}</p>
+        </div>
+    </div>
+
+    <form method="POST" action="/admin/users/{{ edit_user.id }}/edit" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        
+        <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="username">Identifier</label>
+            <input type="text" id="username" name="username" value="{{ edit_user.username }}" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label class="form-label" for="email">Network Address</label>
+            <input type="email" id="email" name="email" value="{{ edit_user.email }}" required>
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+            <button type="submit" class="btn btn-primary" style="flex: 1; background: var(--accent); color: var(--bg-dark);">
+                Save Changes
+            </button>
+            <a href="/admin/users" class="btn btn-outline" style="flex: 1; justify-content: center;">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Access Denied - AuthCore{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 6rem auto; text-align: center;">
+    <div style="display: flex; justify-content: center; margin-bottom: 2rem;">
+        <div style="width: 80px; height: 80px; background: rgba(224, 175, 104, 0.1); border-radius: 24px; display: flex; align-items: center; justify-content: center; color: var(--warning); border: 2px solid rgba(224, 175, 104, 0.2);">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </div>
+    </div>
+    
+    <h1 style="font-size: 4rem; color: var(--warning); margin-bottom: 0.5rem; letter-spacing: 0.05em; line-height: 1;">403</h1>
+    <h2 style="font-size: 1.5rem; font-weight: 500; margin-bottom: 1.5rem;">Access Denied</h2>
+    
+    <div class="card" style="padding: 1.5rem; border-left: 4px solid var(--warning); background: var(--surface-alt); margin-bottom: 2rem; text-align: left;">
+        <p style="font-family: 'Inter', sans-serif; font-size: 0.9375rem; color: var(--fg);">
+            Your current identity lacks the necessary privileges to access this sector of the infrastructure. Please contact a core administrator if you believe you require access.
+        </p>
+    </div>
+
+    <a href="/" class="btn btn-outline" style="gap: 0.75rem;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        Return to Safe Terminus
+    </a>
+</div>
+{% endblock %}

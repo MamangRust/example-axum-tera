@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - AuthCore{% endblock %}
+
+{% block content %}
+{% if user %}
+<div style="margin-bottom: 2.5rem; display: flex; justify-content: space-between; align-items: flex-end;">
+    <div>
+        <h1 style="font-size: 2.75rem; margin-bottom: 0.5rem;">Dashboard</h1>
+        <p style="color: var(--fg-muted); font-size: 1rem;">Welcome back, {{ user.username }}. System status: <span style="color: var(--success); font-weight: 600;">ACTIVE</span></p>
+    </div>
+    <div class="user-welcome-chip" style="padding: 0.6rem 1.2rem; font-size: 0.875rem;">
+        <span style="color: var(--fg-muted);">Last login:</span>
+        <strong style="color: var(--primary);">{{ system_stats.last_login }}</strong>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 350px 1fr; gap: 2.5rem; align-items: start;">
+    <!-- Profile Section -->
+    <div style="display: flex; flex-direction: column; gap: 2rem;">
+        <div class="card" style="padding: 2.5rem; text-align: center; border-left: none; border-top: 4px solid var(--border);">
+            <div style="width: 100px; height: 100px; border-radius: 30px; background: linear-gradient(135deg, var(--primary), var(--accent)); color: var(--bg-dark); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 800; margin: 0 auto 1.5rem; box-shadow: 0 10px 20px -5px rgba(122, 162, 247, 0.4);">
+                {{ user.username | truncate(length=1, end="") | upper }}
+            </div>
+            <h2 style="font-size: 1.5rem; margin-bottom: 0.25rem;">{{ user.username }}</h2>
+            <p style="color: var(--fg-muted); font-size: 0.875rem; margin-bottom: 1.5rem;">{{ user.email }}</p>
+            
+            <div class="badges-row" style="justify-content: center; margin-bottom: 2rem;">
+                {% for role in user.roles %}
+                <span class="badge-chip" style="background: rgba(187, 154, 247, 0.1); color: var(--accent); border: 1px solid rgba(187, 154, 247, 0.2);">{{ role }}</span>
+                {% endfor %}
+            </div>
+
+            <div style="padding-top: 1.5rem; border-top: 1px solid var(--border); text-align: left; display: flex; flex-direction: column; gap: 0.75rem;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.8125rem;">
+                    <span style="color: var(--fg-muted);">Member Since</span>
+                    <span style="color: #fff; font-weight: 500;">{{ user.created_at }}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.8125rem;">
+                    <span style="color: var(--fg-muted);">Identity Status</span>
+                    <span style="color: var(--success); font-weight: 700;">VERIFIED</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="padding: 1.5rem; border-left-color: var(--accent);">
+            <h3 style="font-size: 1rem; margin-bottom: 1rem; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.1em;">Security Pulse</h3>
+            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                <div style="flex: 1; height: 6px; background: var(--bg-dark); border-radius: 3px; overflow: hidden;">
+                    <div style="width: {{ system_stats.health }}%; height: 100%; background: var(--primary); box-shadow: 0 0 10px var(--primary);"></div>
+                </div>
+                <span style="font-weight: 700; color: var(--primary);">{{ system_stats.health }}%</span>
+            </div>
+            <p style="font-size: 0.75rem; color: var(--fg-muted);">Your account health is optimal. No actions required.</p>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div style="display: flex; flex-direction: column; gap: 2rem;">
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+            <div class="card" style="padding: 1.5rem; border-left-color: var(--success); margin-bottom: 0;">
+                <p style="font-size: 0.75rem; font-weight: 700; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">Encryption</p>
+                <div style="font-size: 1.5rem; font-weight: 700; color: var(--success);">{{ system_stats.encryption }}</div>
+            </div>
+            <div class="card" style="padding: 1.5rem; border-left-color: var(--primary); margin-bottom: 0;">
+                <p style="font-size: 0.75rem; font-weight: 700; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">Active Nodes</p>
+                <div style="font-size: 1.5rem; font-weight: 700;">{{ system_stats.nodes }} Nodes</div>
+            </div>
+            <div class="card" style="padding: 1.5rem; border-left-color: var(--warning); margin-bottom: 0;">
+                <p style="font-size: 0.75rem; font-weight: 700; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">Latency</p>
+                <div style="font-size: 1.5rem; font-weight: 700; color: var(--warning);">{{ system_stats.latency }}</div>
+            </div>
+        </div>
+
+        <div class="card" style="flex: 1; margin-bottom: 0; border-left-color: var(--primary);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h3 style="font-size: 1.25rem;">Infrastructure Management</h3>
+                <span class="badge-chip" style="background: rgba(122, 162, 247, 0.1); color: var(--primary);">Root Access</span>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+                <a href="#" class="btn btn-outline" style="justify-content: flex-start; padding: 1rem 1.5rem;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    <span>Shield Policies</span>
+                </a>
+                <a href="#" class="btn btn-outline" style="justify-content: flex-start; padding: 1rem 1.5rem;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <span>Profile Registry</span>
+                </a>
+                
+                {% if admin %}
+                <a href="/admin/users" class="btn btn-primary" style="grid-column: span 2; padding: 1rem; font-size: 1rem;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    <span>Admin Control Center</span>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div style="max-width: 500px; margin: 8rem auto; text-align: center;">
+    <div class="alert alert-error" style="justify-content: center; padding: 2rem; flex-direction: column; gap: 1.5rem;">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        <div style="text-align: center;">
+            <h3 style="color: var(--danger); margin-bottom: 0.5rem;">Authentication Required</h3>
+            <p style="font-size: 0.875rem; opacity: 0.8;">Please securely authenticate to access the AuthCore terminal.</p>
+        </div>
+        <a href="/login" class="btn btn-primary" style="width: 100%;">Initialize Login</a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
